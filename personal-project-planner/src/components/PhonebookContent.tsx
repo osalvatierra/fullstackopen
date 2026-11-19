@@ -13,14 +13,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { Project, NewProject } from '../types/project'
 import ProjectContent from './ProjectContent'
 import Dashboard from './Dashboard'
-
-interface User {
-  name: string
-  username: string
-  token: string
-  address?: string
-  avatarUrl?: string
-}
+import type { User } from '../types/user'
 
 interface PhonebookContentProps {
   user: User

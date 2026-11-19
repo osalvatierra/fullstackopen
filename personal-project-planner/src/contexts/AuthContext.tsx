@@ -2,20 +2,11 @@ import { createContext, useContext, useReducer, ReactNode } from 'react'
 import loginService from '../services/login'
 import registerService from '../services/register'
 import personService from '../services/personService'
+import type { User, RegisterCredentials } from '../types/user'
 
-interface User {
-  name: string
-  username: string
-  token: string
-  address?: string
-  avatarUrl?: string
-}
-
-interface RegisterCredentials {
-  name: string
-  email: string
-  address: string
-  password: string
+interface AuthState {
+  user: User | null
+  isAuthenticated: boolean
 }
 
 interface AuthContextType {
@@ -29,7 +20,7 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
-const initialState = {
+const initialState: AuthState = {
   user: null,
   isAuthenticated: false,
 }
@@ -38,20 +29,20 @@ const initialState = {
 type AuthAction =
   | { type: 'LOGIN'; payload: User }
   | { type: 'LOGOUT' }
-  | { type: 'REGISTER_SUCCESS' }
   | { type: 'UPDATE_USER'; payload: Partial<User> }
 
 // Reducer
-function authReducer(state, action: AuthAction) {
+function authReducer(state: AuthState, action: AuthAction): AuthState {
   switch (action.type) {
     case 'LOGIN':
-      return { ...state, user: action.payload, isAuthenticated: true }
+      return { user: action.payload, isAuthenticated: true }
     case 'LOGOUT':
-      return { ...state, user: null, isAuthenticated: false }
+      return { user: null, isAuthenticated: false }
     case 'UPDATE_USER':
-      return { ...state, user: action.payload }
-    default:
-      throw new Error('Unknown action')
+      return {
+        ...state,
+        user: state.user ? { ...state.user, ...action.payload } : null,
+      }
   }
 }
 
@@ -63,12 +54,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 
   const updateUser = (updates: Partial<User>) => {
-    if (user) {
-      dispatch({
-        type: 'UPDATE_USER',
-        payload: { ...user, ...updates }, // ← Merging current user with updates
-      })
-    }
+    dispatch({
+      type: 'UPDATE_USER',
+      payload: updates,
+    })
   }
   const login = async (username: string, password: string) => {
     try {
@@ -94,8 +83,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const result = await registerService.register(credentials)
 
     if (result.status === 'ok') {
-      dispatch({ type: 'REGISTER_SUCCESS' })
-    } else {
       throw new Error(result.error)
     }
   }

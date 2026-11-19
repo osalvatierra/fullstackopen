@@ -1,13 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Phonebook, NewPhonebookEntry } from '../types/phonebook'
 import personService from '../services/personService'
-
-interface User {
-  name: string
-  username: string
-  token: string
-  address?: string
-}
+import type { User } from '../types/user'
 
 export function usePersons(user: User | null) {
   const [persons, setPersons] = useState<Phonebook[]>([])
@@ -27,7 +21,7 @@ export function usePersons(user: User | null) {
   }
   const handleUpdate = async (
     id: string,
-    data: { name: string; number: string }
+    data: { name: string; number: string },
   ) => {
     const updatedPerson: Phonebook = {
       id: id,
@@ -55,11 +49,11 @@ export function usePersons(user: User | null) {
 
       const response = await personService.update(
         existingPerson.id,
-        updatedPerson
+        updatedPerson,
       )
 
       setPersons(
-        persons.map((p) => (p.id === existingPerson.id ? response : p))
+        persons.map((p) => (p.id === existingPerson.id ? response : p)),
       )
       return { type: 'update', response }
     } else {

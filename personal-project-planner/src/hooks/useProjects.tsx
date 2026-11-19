@@ -1,14 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Project, NewProject } from '../types/project'
 import projectService from '../services/projectService'
-
-interface User {
-  name: string
-  username: string
-  token: string
-  address?: string
-  avatarUrl?: string
-}
+import type { User } from '../types/user'
 
 export function useProjects(user: User | null) {
   const [projects, setProjects] = useState<Project[]>([])
