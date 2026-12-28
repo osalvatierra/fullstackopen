@@ -1,7 +1,20 @@
-const Details = ({ contacts }) => {
-  //const { contact } = contacts;
-  console.log(contacts);
-  return <li>{}</li>;
-};
+interface Contact {
+  id: number
+  name: string
+}
 
-export default Details;
+interface DetailsProps {
+  contacts: Contact[]
+}
+
+const Details = ({ contacts }: DetailsProps) => {
+  return (
+    <ul>
+      {contacts.map((contact) => (
+        <li key={contact.id}>{contact.name}</li>
+      ))}
+    </ul>
+  )
+}
+
+export default Details

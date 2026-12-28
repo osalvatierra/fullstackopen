@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Project, NewProject } from '../types'
+import type { Project, NewProject } from '../types/project'
 
 interface ProjectEditFormProps {
   project: Project
