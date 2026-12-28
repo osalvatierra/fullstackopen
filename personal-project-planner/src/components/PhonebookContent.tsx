@@ -22,7 +22,6 @@ interface PhonebookContentProps {
   onLogout: () => void
   onDelete: (id: string) => void
   onUpdate: (id: string, data: { name: string; number: string }) => void
-  onSubmit: (data: { name: string; number: string }) => void
   onProjectDelete: (id: string) => Promise<void>
   onProjectUpdate: (id: string, data: Partial<NewProject>) => Promise<void>
   onProjectSubmit: (data: NewProject) => Promise<void>
@@ -34,7 +33,6 @@ export default function PhonebookContent({
   projects,
   onLogout,
   onUpdate,
-  onSubmit,
   onProjectDelete,
   onProjectUpdate,
   onProjectSubmit,

@@ -53,7 +53,6 @@ const App = () => {
                 onLogout={handleLogout}
                 onDelete={handleDeleteWithMessage}
                 onUpdate={handleUpdateWithMessage}
-                onSubmit={handleSubmitWithMessage}
                 onProjectDelete={handleProjectDeleteWithMessage}
                 onProjectUpdate={handleProjectUpdateWithMessage}
                 onProjectSubmit={handleProjectSubmitWithMessage}

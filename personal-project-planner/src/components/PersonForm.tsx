@@ -19,7 +19,7 @@ const PersonForm = ({ handleSubmit }: formProps) => {
     setNewNumber(value)
   }
 
-  const onSubmit = (event) => {
+  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     handleSubmit({ name: newName, number: newNumber })
   }
