@@ -79,7 +79,7 @@ export default function ProjectContent({
               </button>
             </div>
 
-            <ProjectForm handleSubmit={onSubmit} />
+            <ProjectForm handleSubmit={handleAddProject} />
 
             <div className="mt-4">
               <Button
