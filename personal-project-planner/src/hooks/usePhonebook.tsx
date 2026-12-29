@@ -2,7 +2,8 @@ import { useAuth } from '../contexts/AuthContext'
 import { usePersons } from '../hooks/usePersons'
 import { useProjects } from './useProjects'
 import { useNotifications } from '../contexts/NotificationContext'
-import { NewProject, Project } from '../types/project'
+import { NewProject } from '../types/project'
+import axios from 'axios'
 
 interface RegisterData {
   name: string
@@ -37,7 +38,10 @@ export function usePhonebook() {
     }
   }
 
-  const handleProjectUpdateWithMessage = async (id: string, data: Project) => {
+  const handleProjectUpdateWithMessage = async (
+    id: string,
+    data: Partial<NewProject>,
+  ) => {
     try {
       await handleProjectUpdate(id, data)
       showMessage(`${data.name} was updated`, false)
@@ -50,8 +54,17 @@ export function usePhonebook() {
     try {
       await handleProjectSubmit(data)
       showMessage(`${data.name} was added`, false)
-    } catch (error: any) {
-      showMessage(error.response?.data?.error || 'Failed to add project', true)
+    } catch (error: unknown) {
+      let errorMessage = 'An unexpected error occurred.'
+      if (axios.isAxiosError(error) && error.response?.data?.error) {
+        errorMessage = error.response.data.error.replace(
+          'Person Validation failed: ',
+          '',
+        )
+      } else if (axios.isAxiosError(error) && error.message) {
+        errorMessage = error.message
+      }
+      showMessage(errorMessage, true)
     }
   }
 
@@ -74,11 +87,17 @@ export function usePhonebook() {
     try {
       await register(data)
       showMessage('Registration Successful! Please log in', false, 3000)
-    } catch (error: any) {
-      showMessage(
-        error.response?.data.error || error.message || 'Registration failed',
-        true,
-      )
+    } catch (error: unknown) {
+      let errorMessage = 'An unexpected error occurred.'
+      if (axios.isAxiosError(error) && error.response?.data?.error) {
+        errorMessage = error.response.data.error.replace(
+          'Person Validation failed: ',
+          '',
+        )
+      } else if (axios.isAxiosError(error) && error.message) {
+        errorMessage = error.message
+      }
+      showMessage(errorMessage, true)
     }
   }
 
@@ -106,14 +125,14 @@ export function usePhonebook() {
       } else {
         showMessage(`${data.name} was added to phonebook`, false)
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       let errorMessage = 'An unexpected error occurred.'
-      if (error.response?.data?.error) {
+      if (axios.isAxiosError(error) && error.response?.data?.error) {
         errorMessage = error.response.data.error.replace(
           'Person Validation failed: ',
           '',
         )
-      } else if (error.message) {
+      } else if (axios.isAxiosError(error) && error.message) {
         errorMessage = error.message
       }
       showMessage(errorMessage, true)

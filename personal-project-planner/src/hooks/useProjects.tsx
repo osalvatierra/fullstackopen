@@ -20,7 +20,7 @@ export function useProjects(user: User | null) {
     }
   }
 
-  const handleUpdate = async (id: string, data: Project) => {
+  const handleUpdate = async (id: string, data: Partial<NewProject>) => {
     const response = await projectService.update(id, data)
     setProjects(projects.map((p) => (p.id === id ? response : p)))
     return response
