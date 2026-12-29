@@ -8,8 +8,8 @@ import { Button } from './ui'
 interface ProjectContentProps {
   projects: Project[]
   onDelete: (id: string) => void
-  onUpdate: (id: string, data: Project) => void
-  onSubmit: (data: any) => void
+  onUpdate: (id: string, data: Partial<NewProject>) => void
+  onSubmit: (data: NewProject) => void
 }
 
 export default function ProjectContent({
@@ -27,7 +27,7 @@ export default function ProjectContent({
     console.log('Edit project:', project)
   }
 
-  const handleAddProject = (data: any) => {
+  const handleAddProject = (data: NewProject) => {
     onSubmit(data)
     setShowAddForm(false) // ← Close modal after submit
   }

@@ -2,6 +2,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { usePersons } from '../hooks/usePersons'
 import { useProjects } from './useProjects'
 import { useNotifications } from '../contexts/NotificationContext'
+import { NewProject, Project } from '../types/project'
 
 interface RegisterData {
   name: string
@@ -36,7 +37,7 @@ export function usePhonebook() {
     }
   }
 
-  const handleProjectUpdateWithMessage = async (id: string, data: any) => {
+  const handleProjectUpdateWithMessage = async (id: string, data: Project) => {
     try {
       await handleProjectUpdate(id, data)
       showMessage(`${data.name} was updated`, false)
@@ -45,7 +46,7 @@ export function usePhonebook() {
     }
   }
 
-  const handleProjectSubmitWithMessage = async (data: any) => {
+  const handleProjectSubmitWithMessage = async (data: NewProject) => {
     try {
       await handleProjectSubmit(data)
       showMessage(`${data.name} was added`, false)
