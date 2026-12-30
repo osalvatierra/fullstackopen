@@ -3,7 +3,7 @@ import { usePersons } from '../hooks/usePersons'
 import { useProjects } from './useProjects'
 import { useNotifications } from '../contexts/NotificationContext'
 import { NewProject } from '../types/project'
-import axios from 'axios'
+import { getErrorMessage } from '../utils/getErrorMessage'
 
 interface RegisterData {
   name: string
@@ -55,16 +55,7 @@ export function usePhonebook() {
       await handleProjectSubmit(data)
       showMessage(`${data.name} was added`, false)
     } catch (error: unknown) {
-      let errorMessage = 'An unexpected error occurred.'
-      if (axios.isAxiosError(error) && error.response?.data?.error) {
-        errorMessage = error.response.data.error.replace(
-          'Person Validation failed: ',
-          '',
-        )
-      } else if (axios.isAxiosError(error) && error.message) {
-        errorMessage = error.message
-      }
-      showMessage(errorMessage, true)
+      showMessage(getErrorMessage(error, 'Failed to add project'), true)
     }
   }
 
@@ -88,16 +79,7 @@ export function usePhonebook() {
       await register(data)
       showMessage('Registration Successful! Please log in', false, 3000)
     } catch (error: unknown) {
-      let errorMessage = 'An unexpected error occurred.'
-      if (axios.isAxiosError(error) && error.response?.data?.error) {
-        errorMessage = error.response.data.error.replace(
-          'Person Validation failed: ',
-          '',
-        )
-      } else if (axios.isAxiosError(error) && error.message) {
-        errorMessage = error.message
-      }
-      showMessage(errorMessage, true)
+      showMessage(getErrorMessage(error, 'Registration Failed'), true)
     }
   }
 
@@ -126,16 +108,8 @@ export function usePhonebook() {
         showMessage(`${data.name} was added to phonebook`, false)
       }
     } catch (error: unknown) {
-      let errorMessage = 'An unexpected error occurred.'
-      if (axios.isAxiosError(error) && error.response?.data?.error) {
-        errorMessage = error.response.data.error.replace(
-          'Person Validation failed: ',
-          '',
-        )
-      } else if (axios.isAxiosError(error) && error.message) {
-        errorMessage = error.message
-      }
-      showMessage(errorMessage, true)
+      const message = getErrorMessage(error, 'Failed to add contact')
+      showMessage(message.replace('Person Validation failed: ', ''), true)
     }
   }
 
